@@ -1,0 +1,206 @@
+/* Arrow website behaviour. Content comes from js/content.js — edit that file, not this one. */
+(function () {
+  "use strict";
+  var C = window.ARROW || {};
+  var B = C.business || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var initials = function (n) { return String(n || "?").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase(); };
+
+  /* ---------- Contact details: show only what's filled in ---------- */
+  if (B.phone) {
+    var tel = "tel:" + B.phone.replace(/[^\d+]/g, "");
+    $$("[data-phone]").forEach(function (el) { el.textContent = B.phone; });
+    $$("[data-phone-link]").forEach(function (el) { el.href = tel; el.hidden = false; });
+    $$("[data-phone-row]").forEach(function (el) { el.hidden = false; });
+  }
+  if (B.email) {
+    $$("[data-email]").forEach(function (el) { el.textContent = B.email; });
+    $$("[data-email-link]").forEach(function (el) { el.href = "mailto:" + B.email; el.hidden = false; });
+    $$("[data-email-row]").forEach(function (el) { el.hidden = false; });
+  }
+  if (B.hours) { $$("[data-hours]").forEach(function (el) { el.textContent = B.hours; }); $$("[data-hours-row]").forEach(function (el) { el.hidden = false; }); }
+  if (B.address) $$("[data-address]").forEach(function (el) { el.textContent = B.address; });
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  var socials = $("[data-socials]");
+  if (socials) {
+    [["instagram", "Instagram"], ["facebook", "Facebook"], ["linkedin", "LinkedIn"]].forEach(function (s) {
+      if (B[s[0]]) socials.insertAdjacentHTML("beforeend", '<a href="' + esc(B[s[0]]) + '" target="_blank" rel="noopener">' + s[1] + "</a>");
+    });
+  }
+
+  /* ---------- Header, mobile menu, mobile bar ---------- */
+  var header = $(".site-header"), nav = $("#mainNav"), toggle = $(".nav-toggle"), bar = $(".mobile-bar");
+  toggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }); });
+  var quoteSec = $("#quote");
+  function onScroll() {
+    var y = window.scrollY;
+    header.classList.toggle("scrolled", y > 10);
+    var qTop = quoteSec ? quoteSec.getBoundingClientRect().top : 9999;
+    bar.classList.toggle("show", y > 500 && qTop > window.innerHeight * 0.6);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* Everything below only runs on the home page */
+  if (!$("[data-testimonials]")) return;
+
+  /* ---------- Stats strip ---------- */
+  var stats = (C.stats || []).filter(function (s) { return s.value; });
+  if (stats.length) {
+    $("[data-stats]").innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>"; }).join("");
+    $("#stats").hidden = false;
+  }
+
+  /* ---------- Trust badges (only true ones) ---------- */
+  var trust = [];
+  if (B.insured) trust.push("Fully insured");
+  if (B.bonded) trust.push("Bonded");
+  if (B.wsib) trust.push("WSIB covered");
+  if (trust.length) $("[data-trust]").innerHTML = trust.map(function (t) { return "<span>✓ " + t + "</span>"; }).join("");
+
+  /* ---------- Testimonials ---------- */
+  var tWrap = $("[data-testimonials]");
+  var tList = (C.testimonials || []).slice();
+  var tSample = false;
+  if (!tList.length && C.showSamples) {
+    tSample = true;
+    tList = [
+      { quote: "Placeholder: a short quote from a real property manager goes here, ideally mentioning reliability or the photo reports.", name: "Client name", role: "Property manager, 12 units", location: "Neighbourhood", rating: 5 },
+      { quote: "Placeholder: a host quote about reviews improving or never missing a same-day turnover.", name: "Client name", role: "Superhost, 4 listings", location: "Neighbourhood", rating: 5 },
+      { quote: "Placeholder: a mid-term or corporate operator quote about move-in ready units.", name: "Client name", role: "Corporate housing operator", location: "Neighbourhood", rating: 5 }
+    ];
+  }
+  if (tList.length) {
+    tWrap.innerHTML = tList.map(function (t) {
+      var stars = "★★★★★".slice(0, Math.max(0, Math.min(5, t.rating || 5)));
+      return '<figure class="t-card reveal">' +
+        (tSample ? '<span class="sample-flag">Sample, replace before launch</span>' : "") +
+        '<div class="t-stars" aria-label="' + (t.rating || 5) + ' out of 5 stars">' + stars + "</div>" +
+        '<blockquote class="t-quote">“' + esc(t.quote) + "”</blockquote>" +
+        '<figcaption class="t-who"><span class="t-avatar">' + esc(initials(t.name)) + "</span><div><b>" + esc(t.name) + "</b><span>" + esc([t.role, t.location].filter(Boolean).join(" · ")) + "</span></div></figcaption></figure>";
+    }).join("");
+  } else {
+    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first Toronto hosts and property managers now. Founding clients get priority scheduling and a direct line to the founders.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
+  }
+  if (B.googleReviewsUrl) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
+
+  /* ---------- Before / after proof ---------- */
+  var baWrap = $("[data-before-after]");
+  var ba = (C.beforeAfter || []).slice();
+  var baSample = false;
+  if (!ba.length && C.showSamples) {
+    baSample = true;
+    ba = [
+      { title: "1-bed condo turnover", location: "Neighbourhood", time: "time taken" },
+      { title: "Kitchen reset", location: "Neighbourhood", time: "time taken" },
+      { title: "Bathroom deep clean", location: "Neighbourhood", time: "time taken" }
+    ];
+  }
+  if (ba.length) {
+    baWrap.innerHTML = ba.map(function (p) {
+      var before = p.before ? '<img src="' + esc(p.before) + '" alt="Before: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-sample-before"><div class="ba-sample-text">Before photo</div></div>';
+      var after = p.after ? '<img class="ba-after" src="' + esc(p.after) + '" alt="After: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-after ba-sample-after"><div class="ba-sample-text">After photo</div></div>';
+      return '<div class="ba reveal"><div class="ba-frame">' + before + after +
+        '<span class="ba-label l">Before</span><span class="ba-label r">After</span><span class="ba-handle"></span>' +
+        '<input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>' +
+        '<div class="ba-meta"><div><b>' + esc(p.title) + "</b><br><span>" + esc(p.location || "") + "</span></div>" +
+        (baSample ? '<span class="sample-flag">Sample</span>' : (p.time ? "<span>⏱ " + esc(p.time) + "</span>" : "")) + "</div></div>";
+    }).join("");
+    $$(".ba-frame").forEach(function (f) {
+      var r = $(".ba-range", f);
+      var set = function (v) { f.style.setProperty("--pos", v + "%"); };
+      r.addEventListener("input", function () { set(r.value); });
+      // gentle hint animation the first time it scrolls into view
+      f._hint = function () { var v = 50, d = 1, n = 0; var t = setInterval(function () { v += d * 2; if (v > 68 || v < 32) { d = -d; n++; } set(v); if (n > 2 && Math.abs(v - 50) < 2) { clearInterval(t); set(50); } }, 16); };
+    });
+  } else {
+    $("#proof").style.display = "none";
+  }
+  var gal = $("[data-gallery]");
+  (C.gallery || []).forEach(function (g) {
+    gal.insertAdjacentHTML("beforeend", '<figure><img src="' + esc(g.src) + '" alt="' + esc(g.caption || "Our work") + '" loading="lazy">' + (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>");
+  });
+
+  /* ---------- Team ---------- */
+  var team = $("[data-team]");
+  (C.team || []).forEach(function (m) {
+    var face = m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">' : esc(initials(m.name));
+    team.insertAdjacentHTML("beforeend", '<div class="member"><div class="face">' + face + "</div><b>" + esc(m.name) + "</b><span>" + esc(m.role) + "</span>" +
+      (m.bio ? "<p>" + esc(m.bio) + "</p>" : "") + (m.linkedin ? '<p><a href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></p>' : "") + "</div>");
+  });
+
+  /* ---------- Service areas ---------- */
+  var A = C.serviceAreas || {};
+  var pills = function (arr) { return (arr || []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join(""); };
+  $("[data-area-core]").innerHTML = pills(A.core);
+  $("[data-area-extended]").innerHTML = pills(A.extended);
+  $("[data-area-note]").textContent = A.note || "";
+
+  /* ---------- Service tabs ---------- */
+  var tabs = $$(".svc-tabs [role=tab]");
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      p.hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var n = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        n.focus(); selectTab(n);
+      }
+    });
+  });
+
+  /* ---------- Pre-fill the quote form from "Get a quote" buttons ---------- */
+  function prefill(sel, val) { var s = document.getElementById(sel); if (s && val) $$("option", s).forEach(function (o) { if (o.textContent === val) s.value = val; }); }
+  $$("[data-service],[data-role]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      prefill("serviceSelect", a.getAttribute("data-service"));
+      prefill("roleSelect", a.getAttribute("data-role"));
+      var f = $(".quote-form"); f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash");
+    });
+  });
+
+  /* ---------- Form: optional external endpoint (non-Netlify hosts) ---------- */
+  var form = $(".quote-form");
+  if (C.formEndpoint) {
+    form.removeAttribute("data-netlify");
+    form.action = C.formEndpoint;
+  }
+
+  /* ---------- Active nav link + scroll reveal ---------- */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          var f = $(".ba-frame", e.target); if (f && f._hint && !f._hinted) { f._hinted = true; setTimeout(f._hint, 400); }
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(function (el) { io.observe(el); });
+
+    var links = $$(".main-nav a");
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach(function (l) { var s = document.querySelector(l.getAttribute("href")); if (s) so.observe(s); });
+  } else {
+    $$(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+})();
