@@ -13,7 +13,7 @@ window.ARROW = {
     shortName: "Arrow",
     domain: "arrowjanitorservice.com",
     phone: "",            // TODO e.g. "(416) 555-0123"  (hidden until filled)
-    email: "",            // TODO e.g. "hello@arrowjanitorservice.com" (hidden until filled)
+    email: "info@arrowjanitorservice.com",
     address: "",          // TODO mailing address (also needed for CASL footers)
     hours: "",            // TODO e.g. "Turnovers 7 days a week, 9am to 9pm"
     instagram: "",        // TODO full URL
