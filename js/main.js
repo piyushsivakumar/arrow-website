@@ -86,7 +86,7 @@
         '<figcaption class="t-who"><span class="t-avatar">' + esc(initials(t.name)) + "</span><div><b>" + esc(t.name) + "</b><span>" + esc([t.role, t.location].filter(Boolean).join(" · ")) + "</span></div></figcaption></figure>";
     }).join("");
   } else {
-    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first Toronto hosts and property managers now. Founding clients get priority scheduling and a direct line to the founders.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
+    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first Toronto-area property managers now. Founding clients get priority scheduling and a direct line to our leadership team.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
   }
   if (B.googleReviewsUrl) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
 
@@ -121,6 +121,9 @@
     });
   } else {
     $("#proof").style.display = "none";
+    $$('a[href="#proof"]').forEach(function (a) {
+      if (a.closest(".main-nav")) { a.remove(); } else { a.setAttribute("href", "#services"); a.textContent = "See our services"; }
+    });
   }
   var gal = $("[data-gallery]");
   (C.gallery || []).forEach(function (g) {

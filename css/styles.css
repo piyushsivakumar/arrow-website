@@ -106,7 +106,7 @@ p{margin:0 0 1em}
 .float-chip{position:absolute;background:#fff;border-radius:999px;padding:.55em 1em;box-shadow:var(--shadow-sm);font-weight:700;font-size:.85rem;color:var(--ink);animation:float 5s ease-in-out infinite}
 .float-chip small{color:var(--muted);font-weight:600}
 .chip-a{left:-22px;top:38%}.chip-a b{color:var(--teal)}
-.chip-b{right:-14px;bottom:-40px;color:var(--sun);animation-delay:1.5s}
+.chip-b{right:-14px;bottom:-40px;color:var(--ink);animation-delay:1.5s}
 @keyframes float{50%{transform:translateY(-8px)}}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.chip-a{left:6px}.chip-b{right:6px}}
 
@@ -296,3 +296,5 @@ details p{padding-bottom:18px;margin:0}
 /* Simple page (privacy / thanks) */
 .page{padding:80px 0}
 .page h1{font-size:clamp(2rem,4vw,3rem)}
+
+.team .member:first-child{grid-column:1/-1}

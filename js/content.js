@@ -52,8 +52,10 @@ window.ARROW = {
 
   /* Leadership. Photos optional (assets/img/...). Blank bios are hidden. */
   team: [
-    { name: "Piyush Sivakumar", role: "Co-founder", bio: "", photo: "", linkedin: "" }, // TODO bio + photo + title
-    { name: "Kiran", role: "Co-founder", bio: "", photo: "", linkedin: "" }             // TODO last name, bio, photo, title
+    // TODO Sujan: add last name (shown as "Sujan" until then), bio, photo, LinkedIn
+    { name: "Sujan", role: "Chief Executive Officer", bio: "", photo: "", linkedin: "" },
+    { name: "Piyush Sivakumar", role: "Executive Director", bio: "", photo: "", linkedin: "" }, // TODO bio + photo
+    { name: "Kirandeep Manimaran", role: "Executive Director", bio: "", photo: "", linkedin: "" } // TODO bio + photo
   ],
 
   /* Where we work. Order = priority. */
@@ -69,5 +71,5 @@ window.ARROW = {
 
   /* Pre-launch switch: shows clearly-labelled sample cards in the testimonial
      and proof sections so you can see the design. MUST be false before launch. */
-  showSamples: true
+  showSamples: false
 };
