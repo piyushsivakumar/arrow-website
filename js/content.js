@@ -9,7 +9,7 @@
 
 window.ARROW = {
   business: {
-    name: "Arrow Janitorial Services",
+    name: "Arrow Janitor Service",
     shortName: "Arrow",
     domain: "arrowjanitorservice.com",
     phone: "+1 437 986 3948",
