@@ -298,3 +298,4 @@ details p{padding-bottom:18px;margin:0}
 .page h1{font-size:clamp(2rem,4vw,3rem)}
 
 .team .member:first-child{grid-column:1/-1}
+.site-footer .logo{display:flex}

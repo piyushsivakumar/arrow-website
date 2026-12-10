@@ -13,6 +13,11 @@ window.ARROW = {
     shortName: "Arrow",
     domain: "arrowjanitorservice.com",
     phone: "+1 437 986 3948",
+    // Direct lines shown in the contact section and footer (first is also used in the header and the mobile "Call" button)
+    phones: [
+      { label: "Piyush", number: "+1 437 986 3948" },
+      { label: "Kiran", number: "+1 (705) 970-4624" }
+    ],
     email: "info@arrowjanitorservice.com",
     address: "155 Sundew Dr, Barrie, ON L4N 9M9",
     hours: "",            // TODO e.g. "Turnovers 7 days a week, 9am to 9pm"

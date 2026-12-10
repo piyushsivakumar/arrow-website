@@ -15,6 +15,21 @@
     $$("[data-phone-link]").forEach(function (el) { el.href = tel; el.hidden = false; });
     $$("[data-phone-row]").forEach(function (el) { el.hidden = false; });
   }
+  /* Named direct lines: replace the single phone entry in the contact section and footer */
+  var phones = (B.phones || []).filter(function (p) { return p && p.number; });
+  if (phones.length) {
+    var tel2 = function (n) { return "tel:" + String(n).replace(/[^\d+]/g, ""); };
+    var qRow = $("[data-phone-row]");
+    if (qRow) {
+      phones.forEach(function (p) { qRow.insertAdjacentHTML("beforebegin", '<li>📞 ' + esc(p.label) + ': <a href="' + tel2(p.number) + '">' + esc(p.number) + "</a></li>"); });
+      qRow.remove();
+    }
+    var fLink = $(".site-footer [data-phone-link]");
+    if (fLink) {
+      phones.forEach(function (p) { fLink.insertAdjacentHTML("beforebegin", '<a href="' + tel2(p.number) + '">' + esc(p.label) + ": " + esc(p.number) + "</a>"); });
+      fLink.remove();
+    }
+  }
   if (B.email) {
     $$("[data-email]").forEach(function (el) { el.textContent = B.email; });
     $$("[data-email-link]").forEach(function (el) { el.href = "mailto:" + B.email; el.hidden = false; });
