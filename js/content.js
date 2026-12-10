@@ -12,13 +12,13 @@ window.ARROW = {
     name: "Arrow Janitorial Services",
     shortName: "Arrow",
     domain: "arrowjanitorservice.com",
-    phone: "",            // TODO e.g. "(416) 555-0123"  (hidden until filled)
+    phone: "+1 437 986 3948",
     email: "info@arrowjanitorservice.com",
-    address: "",          // TODO mailing address (also needed for CASL footers)
+    address: "155 Sundew Dr, Barrie, ON L4N 9M9",
     hours: "",            // TODO e.g. "Turnovers 7 days a week, 9am to 9pm"
-    instagram: "",        // TODO full URL
-    facebook: "",         // TODO full URL
-    linkedin: "",         // TODO full URL
+    instagram: "https://www.instagram.com/arrowjanitorservice/",
+    facebook: "https://www.facebook.com/profile.php?id=61597438079437",
+    linkedin: "",             // TODO add once the LinkedIn page is live
     googleReviewsUrl: "", // TODO link to your Google Business Profile reviews
     // Only switch these to true once they are TRUE and you can show proof.
     insured: false,       // TODO confirm liability insurance, then set true
