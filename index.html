@@ -33,6 +33,7 @@
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#work">Our work</a>
       <a href="#area">Areas</a>
       <a href="#reviews">Reviews</a>
       <a href="#about">About</a>
@@ -50,7 +51,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="assets/img/stock/hero-bg.jpg" alt="" fetchpriority="high"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Barrie · Cottage country · Toronto</p>
@@ -58,7 +59,7 @@
       <p class="lead">Barrie-based cleaning for property managers, cottage rentals and businesses, from Simcoe County and Muskoka down to downtown Toronto. Consistent standards, clear communication and one point of contact.</p>
       <div class="hero-actions">
         <a href="#quote" class="btn btn-primary btn-lg">Get a free quote <span aria-hidden="true">→</span></a>
-        <a href="#services" class="btn btn-ghost btn-lg">See our services</a>
+        <a href="#work" class="btn btn-ghost btn-lg">See our work</a>
       </div>
       <ul class="hero-points">
         <li><i class="tick"></i>Checklist-based, consistent cleans</li>
@@ -68,7 +69,6 @@
     </div>
 
     <div class="hero-visual">
-      <img class="hero-photo" src="assets/img/stock/hero-cleaning.jpg" alt="Cleaner mopping a bright, freshly cleaned living room" width="1200" height="675" fetchpriority="high">
       <div class="report-card" aria-label="Example of the report you receive after a clean">
         <div class="report-head">
           <div>
@@ -240,16 +240,21 @@
   </div>
 </section>
 
-<!-- ============ PROOF OF WORK ============ -->
-<section class="section proof" id="proof">
+<!-- ============ PORTFOLIO (slides come from js/content.js) ============ -->
+<section class="section proof" id="work">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">Proof of our work</p>
-      <h2>Don't take our word for it. Drag the slider.</h2>
-      <p class="sub">Real before-and-after photos from our cleans, with the time each one took.</p>
+      <p class="eyebrow">Our work</p>
+      <h2>See the finish, room by room</h2>
+      <p class="sub">Pick a service and swipe through the rooms.</p>
     </div>
-    <div class="ba-grid" data-before-after></div>
-    <div class="gallery" data-gallery></div>
+    <div class="pf-tabs" role="tablist" aria-label="Portfolio" data-pf-tabs></div>
+    <div class="pf-wrap">
+      <button class="pf-nav prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="pf-track" data-pf-track tabindex="0" aria-live="polite"></div>
+      <button class="pf-nav next" type="button" aria-label="Next photo">›</button>
+    </div>
+    <div class="pf-dots" data-pf-dots></div>
   </div>
 </section>
 

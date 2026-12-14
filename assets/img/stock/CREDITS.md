@@ -12,3 +12,12 @@ All from Unsplash (free under the Unsplash License, commercial use allowed, no a
 - area-downtown.jpg  https://unsplash.com/photos/city-skyline-under-gray-cloudy-sky-during-daytime-VlWK2bguG_Q
 - area-gta.jpg       https://unsplash.com/photos/gray-buildings-near-body-of-water-in-aerial-photo-AhmLdXl_azU
 - band-muskoka.jpg   https://unsplash.com/photos/red-muskoka-chairs-on-lake-dock-SE4g3FjYZJA
+- hero-bg.jpg (composite) https://unsplash.com/photos/woman-cleaning-stairs-in-home-FhsFUo-Wfc0 + office vacuum photo above
+- pf-living.jpg   https://unsplash.com/photos/modern-living-room-with-large-windows-and-comfortable-seating-LqGf5UvHCZ8
+- pf-bath.jpg     https://unsplash.com/photos/modern-bathroom-with-wooden-vanity-and-glass-shower-t_v8vqndLV4
+- pf-ensuite.jpg  https://unsplash.com/photos/bathroom-with-white-toilet-and-shower-48mTwDzizqE
+- pf-gym.jpg      https://unsplash.com/photos/modern-gym-with-treadmills-and-large-windows-uYnHRrm63uo
+- pf-weights.jpg  https://unsplash.com/photos/a-gym-filled-with-lots-of-machines-and-weights-1RNQ11ZODJM
+- pf-lobby.jpg    https://unsplash.com/photos/hallway-between-glass-panel-doors-yWwob8kwOCk
+- pf-washroom.jpg https://unsplash.com/photos/a-row-of-sinks-in-a-public-restroom-XRrLtBwzFyg
+- pf-floors.jpg   https://unsplash.com/photos/a-man-in-a-yellow-vest-is-cleaning-the-floor-kLZs4yoR0uU

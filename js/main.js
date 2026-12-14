@@ -91,7 +91,7 @@
     tWrap.innerHTML = tList.map(function (t) {
       var stars = "★★★★★".slice(0, Math.max(0, Math.min(5, t.rating || 5)));
       return '<figure class="t-card reveal">' +
-        (tSample ? '<span class="sample-flag">Sample</span>' : "") +
+        
         '<div class="t-stars" aria-label="' + (t.rating || 5) + ' out of 5 stars">' + stars + "</div>" +
         '<blockquote class="t-quote">“' + esc(t.quote) + "”</blockquote>" +
         '<figcaption class="t-who"><span class="t-avatar">' + esc(initials(t.name)) + "</span><div><b>" + esc(t.name) + "</b><span>" + esc([t.role, t.location].filter(Boolean).join(" · ")) + "</span></div></figcaption></figure>";
@@ -123,15 +123,45 @@
       f._hint = function () { var v = 50, d = 1, n = 0; var t = setInterval(function () { v += d * 2; if (v > 68 || v < 32) { d = -d; n++; } set(v); if (n > 2 && Math.abs(v - 50) < 2) { clearInterval(t); set(50); } }, 16); };
     });
   } else {
-    $("#proof").style.display = "none";
-    $$('a[href="#proof"]').forEach(function (a) {
-      if (a.closest(".main-nav")) { a.remove(); } else { a.setAttribute("href", "#services"); a.textContent = "See our services"; }
-    });
+
   }
   var gal = $("[data-gallery]");
-  (C.gallery || []).forEach(function (g) {
+  if (gal) (C.gallery || []).forEach(function (g) {
     gal.insertAdjacentHTML("beforeend", '<figure><img src="' + esc(g.src) + '" alt="' + esc(g.caption || "Our work") + '" loading="lazy">' + (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>");
   });
+
+  /* ---------- Portfolio slideshow ---------- */
+  var PF = C.portfolio || [], pfTabs = $("[data-pf-tabs]"), pfTrack = $("[data-pf-track]"), pfDots = $("[data-pf-dots]");
+  if (pfTrack && PF.length) {
+    pfTabs.innerHTML = PF.map(function (c, i) { return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + esc(c.tab) + "</button>"; }).join("");
+    var slideHTML = function (sl) {
+      var media;
+      if (sl.before && sl.after) {
+        media = '<div class="ba-frame"><img src="' + esc(sl.before) + '" alt="Before: ' + esc(sl.room) + '" loading="lazy"><img class="ba-after" src="' + esc(sl.after) + '" alt="After: ' + esc(sl.room) + '" loading="lazy">' +
+          '<span class="ba-label l">Before</span><span class="ba-label r">After</span><span class="ba-handle"></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: ' + esc(sl.room) + '"></div>';
+      } else {
+        media = '<div class="pf-photo"><img src="' + esc(sl.img || sl.after || "") + '" alt="' + esc(sl.room) + '" loading="lazy"></div>';
+      }
+      return '<figure class="pf-slide">' + media + '<figcaption><b>' + esc(sl.room) + "</b>" + (sl.note ? "<span>⏱ " + esc(sl.note) + "</span>" : "") + "</figcaption></figure>";
+    };
+    var pfShow = function (i) {
+      $$("button", pfTabs).forEach(function (b, j) { b.setAttribute("aria-selected", i === j); });
+      var slides = PF[i].slides || [];
+      pfTrack.innerHTML = slides.map(slideHTML).join("");
+      pfTrack.scrollLeft = 0;
+      pfDots.innerHTML = slides.map(function (_, j) { return '<button type="button" aria-label="Photo ' + (j + 1) + '"' + (j ? "" : ' class="on"') + "></button>"; }).join("");
+      $$(".ba-frame", pfTrack).forEach(function (f) { var r = $(".ba-range", f); r.addEventListener("input", function () { f.style.setProperty("--pos", r.value + "%"); }); });
+      $$("button", pfDots).forEach(function (d, j) { d.addEventListener("click", function () { pfGo(j); }); });
+    };
+    var pfIndex = function () { var w = pfTrack.firstElementChild ? pfTrack.firstElementChild.getBoundingClientRect().width + 20 : 1; return Math.round(pfTrack.scrollLeft / w); };
+    var pfGo = function (j) { var s = pfTrack.children[Math.max(0, Math.min(j, pfTrack.children.length - 1))]; if (s) pfTrack.scrollTo({ left: s.offsetLeft - pfTrack.offsetLeft, behavior: "smooth" }); };
+    pfTrack.addEventListener("scroll", function () { var k = pfIndex(); $$("button", pfDots).forEach(function (d, j) { d.classList.toggle("on", j === k); }); }, { passive: true });
+    $(".pf-nav.prev").addEventListener("click", function () { pfGo(pfIndex() - 1); });
+    $(".pf-nav.next").addEventListener("click", function () { pfGo(pfIndex() + 1); });
+    pfTrack.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); pfGo(pfIndex() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); pfGo(pfIndex() - 1); } });
+    $$("button", pfTabs).forEach(function (b) { b.addEventListener("click", function () { pfShow(+b.getAttribute("data-i")); }); });
+    pfShow(0);
+  }
 
   /* ---------- Team ---------- */
   var team = $("[data-team]");

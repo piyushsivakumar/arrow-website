@@ -45,12 +45,39 @@ window.ARROW = {
   */
   testimonials: [],
 
-  /* Before/after proof of work. Put photos in assets/img/ and list them here.
-     Example:
-     { before: "assets/img/kingwest-before.jpg", after: "assets/img/kingwest-after.jpg",
-       title: "1-bed condo turnover", location: "King West", time: "2 hr 40 min" }
-  */
+  /* Before/after proof of work (old single list, kept for compatibility; use `portfolio` below). */
   beforeAfter: [],
+
+  /* PORTFOLIO slideshow, one tab per service.
+     Each slide: { room, img } shows one photo.
+     Add before + after (same angle) and the slide becomes a drag-to-compare slider:
+     { room: "Kitchen", before: "assets/img/work/kitchen-before.jpg", after: "assets/img/work/kitchen-after.jpg", note: "2 hr 10 min" }
+     The current photos are stock images until the team's own job photos arrive. */
+  portfolio: [
+    { tab: "Condos & homes", slides: [
+      { room: "Living room", img: "assets/img/stock/pf-living.jpg" },
+      { room: "Kitchen", img: "assets/img/stock/svc-residential.jpg" },
+      { room: "Bathroom", img: "assets/img/stock/pf-bath.jpg" },
+      { room: "Bedroom", img: "assets/img/stock/svc-midterm.jpg" }
+    ]},
+    { tab: "Commercial & gyms", slides: [
+      { room: "Gym floor & cardio area", img: "assets/img/stock/pf-gym.jpg" },
+      { room: "Weight room", img: "assets/img/stock/pf-weights.jpg" },
+      { room: "Office", img: "assets/img/stock/svc-commercial.jpg" },
+      { room: "Lobby & hallways", img: "assets/img/stock/pf-lobby.jpg" },
+      { room: "Washrooms", img: "assets/img/stock/pf-washroom.jpg" }
+    ]},
+    { tab: "Cottages & short-term", slides: [
+      { room: "Guest bedroom, hotel-style", img: "assets/img/stock/svc-turnover.jpg" },
+      { room: "Ensuite bathroom", img: "assets/img/stock/pf-ensuite.jpg" },
+      { room: "Open-plan living", img: "assets/img/stock/hero-cleaning.jpg" }
+    ]},
+    { tab: "Deep & move-out", slides: [
+      { room: "Windows & frames", img: "assets/img/stock/svc-deep.jpg" },
+      { room: "Hard floors", img: "assets/img/stock/pf-floors.jpg" },
+      { room: "Kitchen deep clean", img: "assets/img/stock/svc-residential.jpg" }
+    ]}
+  ],
 
   /* Extra photo gallery (single photos of finished work). */
   gallery: [],
@@ -87,7 +114,7 @@ window.ARROW = {
   formEndpoint: "",
 
   /* PREVIEW-ONLY sample testimonials (made-up names, not real clients).
-     They only show while showSamples is true, with a small "Sample" tag.
+     They only show while showSamples is true.
      Replace them with real reviews (add to `testimonials` above) before launch. */
   sampleTestimonials: [
     { quote: "We switched to Arrow for our Wasaga rentals before the summer rush. Every changeover was done before check-in, and the photo reports mean I don't have to drive up to check.", name: "Megan T.", role: "Cottage rental owner, 3 properties", location: "Wasaga Beach", rating: 5 },
