@@ -63,18 +63,39 @@ window.ARROW = {
     { name: "Kirandeep Manimaran", role: "Executive Director", bio: "", photo: "", linkedin: "" } // TODO bio + photo
   ],
 
-  /* Where we work. Order = priority. */
+  /* Where we work. Order = priority (shown as numbered cards, first = home base). */
   serviceAreas: {
-    core: ["Toronto (Downtown, Midtown, East & West End)", "North York", "Etobicoke", "Scarborough", "Mississauga", "Vaughan", "Markham", "Richmond Hill", "Brampton", "Oakville"],
-    extended: ["Niagara-on-the-Lake & Niagara Falls", "Prince Edward County", "Blue Mountains & Collingwood", "Muskoka", "Wasaga Beach", "Kawarthas"],
-    note: "Outside these areas? Ask us. We take on recurring contracts across Ontario."
+    regions: [
+      { title: "Barrie & Simcoe County", tag: "Home base", image: "assets/img/stock/area-barrie.jpg",
+        blurb: "Our home turf. Fastest response times and same-day availability.",
+        places: ["Barrie", "Innisfil & Friday Harbour", "Orillia", "Oro-Medonte", "Springwater", "Bradford", "Angus & Essa"] },
+      { title: "Cottage country near Barrie", tag: "Cottages & rentals", image: "assets/img/stock/area-cottage.jpg",
+        blurb: "Cottage and short-term rental turnovers, including weekend changeovers.",
+        places: ["Wasaga Beach", "Collingwood & Blue Mountain", "Muskoka", "Midland & Georgian Bay", "Lake Simcoe shoreline"] },
+      { title: "Downtown Toronto", tag: "Condos & offices", image: "assets/img/stock/area-downtown.jpg",
+        blurb: "Condo, rental and commercial cleaning in the downtown core.",
+        places: ["King West & Entertainment District", "Financial District", "CityPlace & Fort York", "Liberty Village", "St. Lawrence & Distillery", "Yorkville"] },
+      { title: "Greater Toronto Area", tag: "Recurring contracts", image: "assets/img/stock/area-gta.jpg",
+        blurb: "Scheduled and recurring work across the surrounding cities.",
+        places: ["North York", "Vaughan", "Markham & Richmond Hill", "Newmarket & Aurora", "Mississauga", "Etobicoke", "Scarborough", "Brampton"] }
+    ],
+    note: "Barrie is home. From here we cover cottage country to the north and Toronto to the south. Outside these areas? Ask us."
   },
 
   /* Where the quote form sends to. On Netlify this works automatically.
      If you move hosts, set formEndpoint to a Formspree / Web3Forms URL. */
   formEndpoint: "",
 
-  /* Pre-launch switch: shows clearly-labelled sample cards in the testimonial
-     and proof sections so you can see the design. MUST be false before launch. */
-  showSamples: false
+  /* PREVIEW-ONLY sample testimonials (made-up names, not real clients).
+     They only show while showSamples is true, with a small "Sample" tag.
+     Replace them with real reviews (add to `testimonials` above) before launch. */
+  sampleTestimonials: [
+    { quote: "We switched to Arrow for our Wasaga rentals before the summer rush. Every changeover was done before check-in, and the photo reports mean I don't have to drive up to check.", name: "Megan T.", role: "Cottage rental owner, 3 properties", location: "Wasaga Beach", rating: 5 },
+    { quote: "Reliable is the word. They show up when they say they will, the units look great, and when something was off they told us the same day instead of us hearing it from a tenant.", name: "Daniel R.", role: "Property manager, 40 units", location: "Barrie", rating: 5 },
+    { quote: "We manage a handful of furnished condos downtown and needed one team we could count on. Communication is quick and our guest reviews on cleanliness have gone up.", name: "Priya S.", role: "Short-term rental co-host", location: "King West, Toronto", rating: 5 }
+  ],
+
+  /* Pre-launch switch: shows the sample testimonials above so you can see the
+     design. MUST be false before launch. */
+  showSamples: true
 };

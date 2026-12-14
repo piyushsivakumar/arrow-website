@@ -83,25 +83,21 @@
   var tWrap = $("[data-testimonials]");
   var tList = (C.testimonials || []).slice();
   var tSample = false;
-  if (!tList.length && C.showSamples) {
+  if (!tList.length && C.showSamples && (C.sampleTestimonials || []).length) {
     tSample = true;
-    tList = [
-      { quote: "Placeholder: a short quote from a real property manager goes here, ideally mentioning reliability or the photo reports.", name: "Client name", role: "Property manager, 12 units", location: "Neighbourhood", rating: 5 },
-      { quote: "Placeholder: a host quote about reviews improving or never missing a same-day turnover.", name: "Client name", role: "Superhost, 4 listings", location: "Neighbourhood", rating: 5 },
-      { quote: "Placeholder: a mid-term or corporate operator quote about move-in ready units.", name: "Client name", role: "Corporate housing operator", location: "Neighbourhood", rating: 5 }
-    ];
+    tList = C.sampleTestimonials.slice();
   }
   if (tList.length) {
     tWrap.innerHTML = tList.map(function (t) {
       var stars = "★★★★★".slice(0, Math.max(0, Math.min(5, t.rating || 5)));
       return '<figure class="t-card reveal">' +
-        (tSample ? '<span class="sample-flag">Sample, replace before launch</span>' : "") +
+        (tSample ? '<span class="sample-flag">Sample</span>' : "") +
         '<div class="t-stars" aria-label="' + (t.rating || 5) + ' out of 5 stars">' + stars + "</div>" +
         '<blockquote class="t-quote">“' + esc(t.quote) + "”</blockquote>" +
         '<figcaption class="t-who"><span class="t-avatar">' + esc(initials(t.name)) + "</span><div><b>" + esc(t.name) + "</b><span>" + esc([t.role, t.location].filter(Boolean).join(" · ")) + "</span></div></figcaption></figure>";
     }).join("");
   } else {
-    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first Toronto-area property managers now. Founding clients get priority scheduling and a direct line to our leadership team.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
+    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first clients in Barrie, cottage country and Toronto now. Founding clients get priority scheduling and a direct line to our leadership team.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
   }
   if (B.googleReviewsUrl) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
 
@@ -109,14 +105,6 @@
   var baWrap = $("[data-before-after]");
   var ba = (C.beforeAfter || []).slice();
   var baSample = false;
-  if (!ba.length && C.showSamples) {
-    baSample = true;
-    ba = [
-      { title: "1-bed condo turnover", location: "Neighbourhood", time: "time taken" },
-      { title: "Kitchen reset", location: "Neighbourhood", time: "time taken" },
-      { title: "Bathroom deep clean", location: "Neighbourhood", time: "time taken" }
-    ];
-  }
   if (ba.length) {
     baWrap.innerHTML = ba.map(function (p) {
       var before = p.before ? '<img src="' + esc(p.before) + '" alt="Before: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-sample-before"><div class="ba-sample-text">Before photo</div></div>';
@@ -153,12 +141,19 @@
       (m.bio ? "<p>" + esc(m.bio) + "</p>" : "") + (m.linkedin ? '<p><a href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></p>' : "") + "</div>");
   });
 
-  /* ---------- Service areas ---------- */
+  /* ---------- Service areas (numbered by priority) ---------- */
   var A = C.serviceAreas || {};
-  var pills = function (arr) { return (arr || []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join(""); };
-  $("[data-area-core]").innerHTML = pills(A.core);
-  $("[data-area-extended]").innerHTML = pills(A.extended);
-  $("[data-area-note]").textContent = A.note || "";
+  var areaWrap = $("[data-areas]");
+  if (areaWrap) {
+    areaWrap.innerHTML = (A.regions || []).map(function (r, i) {
+      return '<article class="area-card reveal' + (i ? " delay-" + Math.min(i, 3) : "") + (i === 0 ? " primary" : "") + '">' +
+        '<div class="area-img">' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy">' : "") +
+        '<span class="area-rank">' + (i + 1) + "</span>" + (r.tag ? '<span class="area-tag">' + esc(r.tag) + "</span>" : "") + "</div>" +
+        '<div class="area-body"><h3>' + esc(r.title) + "</h3>" + (r.blurb ? "<p>" + esc(r.blurb) + "</p>" : "") +
+        '<ul class="pill-list">' + (r.places || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div></article>";
+    }).join("");
+  }
+  var areaNote = $("[data-area-note]"); if (areaNote) areaNote.textContent = A.note || "";
 
   /* ---------- Service tabs ---------- */
   var tabs = $$(".svc-tabs [role=tab]");
