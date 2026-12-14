@@ -97,7 +97,8 @@
         '<figcaption class="t-who"><span class="t-avatar">' + esc(initials(t.name)) + "</span><div><b>" + esc(t.name) + "</b><span>" + esc([t.role, t.location].filter(Boolean).join(" · ")) + "</span></div></figcaption></figure>";
     }).join("");
   } else {
-    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first clients in Barrie, cottage country and Toronto now. Founding clients get priority scheduling and a direct line to our leadership team.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
+    var revSec = $("#reviews"); if (revSec) revSec.hidden = true;
+    $$('a[href="#reviews"]').forEach(function (l) { l.remove(); });
   }
   if (B.googleReviewsUrl) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
 
