@@ -60,7 +60,8 @@
     var qTop = quoteSec ? quoteSec.getBoundingClientRect().top : 9999;
     bar.classList.toggle("show", y > 500 && qTop > window.innerHeight * 0.6);
   }
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true }); onScroll();
 
   /* Highlight the current page in the menu */
   var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
@@ -252,7 +253,7 @@
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: "0px 0px 10% 0px" });
     $$(".reveal").forEach(function (el) { io.observe(el); });
 
     var links = $$(".main-nav a");
