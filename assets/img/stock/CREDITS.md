@@ -21,3 +21,6 @@ All from Unsplash (free under the Unsplash License, commercial use allowed, no a
 - pf-lobby.jpg    https://unsplash.com/photos/hallway-between-glass-panel-doors-yWwob8kwOCk
 - pf-washroom.jpg https://unsplash.com/photos/a-row-of-sinks-in-a-public-restroom-XRrLtBwzFyg
 - pf-floors.jpg   https://unsplash.com/photos/a-man-in-a-yellow-vest-is-cleaning-the-floor-kLZs4yoR0uU
+- home-barrie-house.jpg https://unsplash.com/photos/brown-and-white-concrete-house-near-green-trees-under-blue-sky-during-daytime-U6Q6zVDgmSs
+- home-family-living.jpg https://unsplash.com/photos/a-living-room-with-a-fireplace-koLQ6-45B3k
+- hero-gym.jpg (same as pf-gym), hero-office.jpg (same as svc-commercial), hero-home-clean.jpg (same as hero-cleaning)

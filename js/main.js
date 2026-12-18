@@ -62,12 +62,29 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  /* Everything below only runs on the home page */
-  if (!$("[data-testimonials]")) return;
+  /* Highlight the current page in the menu */
+  var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  $$(".main-nav a").forEach(function (l) { if ((l.getAttribute("href") || "").replace(/\.html.*$/, "") === page) l.classList.add("active"); });
+
+  /* ---------- Home hero slideshow ---------- */
+  var hs = $$(".hero-slide"), hc = $("[data-hero-count]"), hi = 0, ht;
+  function heroGo(n) {
+    if (!hs.length) return;
+    hs[hi].classList.remove("on"); hi = (n + hs.length) % hs.length; hs[hi].classList.add("on");
+    if (hc) hc.textContent = ("0" + (hi + 1)).slice(-2) + " / " + ("0" + hs.length).slice(-2);
+    var cap = $("[data-hero-cap]"); if (cap) cap.textContent = hs[hi].getAttribute("data-cap") || "";
+  }
+  function heroAuto() { clearInterval(ht); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) ht = setInterval(function () { heroGo(hi + 1); }, 6000); }
+  if (hs.length) {
+    heroGo(0); heroAuto();
+    var hp = $(".hero-prev"), hn = $(".hero-next");
+    if (hp) hp.addEventListener("click", function () { heroGo(hi - 1); heroAuto(); });
+    if (hn) hn.addEventListener("click", function () { heroGo(hi + 1); heroAuto(); });
+  }
 
   /* ---------- Stats strip ---------- */
   var stats = (C.stats || []).filter(function (s) { return s.value; });
-  if (stats.length) {
+  if (stats.length && $("[data-stats]")) {
     $("[data-stats]").innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>"; }).join("");
     $("#stats").hidden = false;
   }
@@ -77,7 +94,7 @@
   if (B.insured) trust.push("Fully insured");
   if (B.bonded) trust.push("Bonded");
   if (B.wsib) trust.push("WSIB covered");
-  if (trust.length) $("[data-trust]").innerHTML = trust.map(function (t) { return "<span>✓ " + t + "</span>"; }).join("");
+  if (trust.length && $("[data-trust]")) $("[data-trust]").innerHTML = trust.map(function (t) { return "<span>✓ " + t + "</span>"; }).join("");
 
   /* ---------- Testimonials ---------- */
   var tWrap = $("[data-testimonials]");
@@ -87,7 +104,8 @@
     tSample = true;
     tList = C.sampleTestimonials.slice();
   }
-  if (tList.length) {
+  if (!tWrap) {
+  } else if (tList.length) {
     tWrap.innerHTML = tList.map(function (t) {
       var stars = "★★★★★".slice(0, Math.max(0, Math.min(5, t.rating || 5)));
       return '<figure class="t-card reveal">' +
@@ -98,15 +116,15 @@
     }).join("");
   } else {
     var revSec = $("#reviews"); if (revSec) revSec.hidden = true;
-    $$('a[href="#reviews"]').forEach(function (l) { l.remove(); });
+    $$('a[href$="#reviews"]').forEach(function (l) { l.remove(); });
   }
-  if (B.googleReviewsUrl) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
+  if (B.googleReviewsUrl && $("[data-google-reviews]")) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
 
   /* ---------- Before / after proof ---------- */
   var baWrap = $("[data-before-after]");
   var ba = (C.beforeAfter || []).slice();
   var baSample = false;
-  if (ba.length) {
+  if (ba.length && baWrap) {
     baWrap.innerHTML = ba.map(function (p) {
       var before = p.before ? '<img src="' + esc(p.before) + '" alt="Before: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-sample-before"><div class="ba-sample-text">Before photo</div></div>';
       var after = p.after ? '<img class="ba-after" src="' + esc(p.after) + '" alt="After: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-after ba-sample-after"><div class="ba-sample-text">After photo</div></div>';
@@ -166,7 +184,7 @@
 
   /* ---------- Team ---------- */
   var team = $("[data-team]");
-  (C.team || []).forEach(function (m) {
+  if (team) (C.team || []).forEach(function (m) {
     var face = m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">' : esc(initials(m.name));
     team.insertAdjacentHTML("beforeend", '<div class="member"><div class="face">' + face + "</div><b>" + esc(m.name) + "</b><span>" + esc(m.role) + "</span>" +
       (m.bio ? "<p>" + esc(m.bio) + "</p>" : "") + (m.linkedin ? '<p><a href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></p>' : "") + "</div>");
@@ -197,6 +215,8 @@
       p.hidden = !on;
     });
   }
+  var hashTab = tabs.filter(function (t) { return "#" + t.getAttribute("aria-controls") === location.hash; })[0];
+  if (hashTab) { selectTab(hashTab); setTimeout(function () { var st = $(".svc-tabs"); if (st) st.scrollIntoView(); }, 50); }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { selectTab(t); });
     t.addEventListener("keydown", function (e) {
@@ -209,17 +229,15 @@
 
   /* ---------- Pre-fill the quote form from "Get a quote" buttons ---------- */
   function prefill(sel, val) { var s = document.getElementById(sel); if (s && val) $$("option", s).forEach(function (o) { if (o.textContent === val) s.value = val; }); }
-  $$("[data-service],[data-role]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      prefill("serviceSelect", a.getAttribute("data-service"));
-      prefill("roleSelect", a.getAttribute("data-role"));
-      var f = $(".quote-form"); f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash");
-    });
-  });
+  /* Links like contact.html?service=...&role=... pre-select the form */
+  try {
+    var qp = new URLSearchParams(location.search);
+    prefill("serviceSelect", qp.get("service")); prefill("roleSelect", qp.get("role"));
+  } catch (e) {}
 
   /* ---------- Form: optional external endpoint (non-Netlify hosts) ---------- */
   var form = $(".quote-form");
-  if (C.formEndpoint) {
+  if (form && C.formEndpoint) {
     form.removeAttribute("data-netlify");
     form.action = C.formEndpoint;
   }
@@ -243,7 +261,7 @@
         if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    links.forEach(function (l) { var s = document.querySelector(l.getAttribute("href")); if (s) so.observe(s); });
+    links.forEach(function (l) { var h = l.getAttribute("href") || ""; if (h.charAt(0) === "#") { var s = document.querySelector(h); if (s) so.observe(s); } });
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
