@@ -1,4 +1,4 @@
-# Arrow Janitorial Services website
+# Arrow Janitor Service website
 
 The public website for **arrowjanitorservice.com**. It is a plain HTML/CSS/JS site:
 no build tools, no monthly fees, loads fast on phones.

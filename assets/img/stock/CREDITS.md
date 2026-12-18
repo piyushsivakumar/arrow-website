@@ -1,0 +1,26 @@
+# Stock photos (temporary, until real Arrow photos arrive)
+All from Unsplash (free under the Unsplash License, commercial use allowed, no attribution required).
+- hero-cleaning.jpg  https://unsplash.com/photos/a-woman-mops-a-bright-modern-living-room-floor-2NcTLdFHpH8
+- about-team.jpg     https://unsplash.com/photos/woman-happily-vacuuming-a-bright-modern-living-room-eP1ZaY1cWJw
+- svc-residential.jpg https://unsplash.com/photos/modern-white-kitchen-with-island-and-bar-stools-etCwCwy0cIU
+- svc-commercial.jpg https://unsplash.com/photos/a-man-in-yellow-gloves-vacuums-a-carpeted-office-floor-CVcIMnH_7so
+- svc-turnover.jpg   https://unsplash.com/photos/a-bed-with-a-white-blanket-and-two-folded-towels-on-top-of-it-NKmqPlLCLTU
+- svc-midterm.jpg    https://unsplash.com/photos/white-bed-linen-on-bed-qZTgRKioXcE
+- svc-deep.jpg       https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-blue-denim-jeans-standing-beside-white-wooden-framed-glass-VRpjDw3WqqI
+- area-barrie.jpg    https://unsplash.com/photos/calm-lake-water-with-trees-and-rocky-shore-dtsc03Qyvvs
+- area-cottage.jpg   https://unsplash.com/photos/wooden-cabin-on-lake-shore-LKoIimppFnc
+- area-downtown.jpg  https://unsplash.com/photos/city-skyline-under-gray-cloudy-sky-during-daytime-VlWK2bguG_Q
+- area-gta.jpg       https://unsplash.com/photos/gray-buildings-near-body-of-water-in-aerial-photo-AhmLdXl_azU
+- band-muskoka.jpg   https://unsplash.com/photos/red-muskoka-chairs-on-lake-dock-SE4g3FjYZJA
+- hero-bg.jpg (composite) https://unsplash.com/photos/woman-cleaning-stairs-in-home-FhsFUo-Wfc0 + office vacuum photo above
+- pf-living.jpg   https://unsplash.com/photos/modern-living-room-with-large-windows-and-comfortable-seating-LqGf5UvHCZ8
+- pf-bath.jpg     https://unsplash.com/photos/modern-bathroom-with-wooden-vanity-and-glass-shower-t_v8vqndLV4
+- pf-ensuite.jpg  https://unsplash.com/photos/bathroom-with-white-toilet-and-shower-48mTwDzizqE
+- pf-gym.jpg      https://unsplash.com/photos/modern-gym-with-treadmills-and-large-windows-uYnHRrm63uo
+- pf-weights.jpg  https://unsplash.com/photos/a-gym-filled-with-lots-of-machines-and-weights-1RNQ11ZODJM
+- pf-lobby.jpg    https://unsplash.com/photos/hallway-between-glass-panel-doors-yWwob8kwOCk
+- pf-washroom.jpg https://unsplash.com/photos/a-row-of-sinks-in-a-public-restroom-XRrLtBwzFyg
+- pf-floors.jpg   https://unsplash.com/photos/a-man-in-a-yellow-vest-is-cleaning-the-floor-kLZs4yoR0uU
+- home-barrie-house.jpg https://unsplash.com/photos/brown-and-white-concrete-house-near-green-trees-under-blue-sky-during-daytime-U6Q6zVDgmSs
+- home-family-living.jpg https://unsplash.com/photos/a-living-room-with-a-fireplace-koLQ6-45B3k
+- hero-gym.jpg (same as pf-gym), hero-office.jpg (same as svc-commercial), hero-home-clean.jpg (same as hero-cleaning)

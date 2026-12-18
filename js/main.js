@@ -62,12 +62,29 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  /* Everything below only runs on the home page */
-  if (!$("[data-testimonials]")) return;
+  /* Highlight the current page in the menu */
+  var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  $$(".main-nav a").forEach(function (l) { if ((l.getAttribute("href") || "").replace(/\.html.*$/, "") === page) l.classList.add("active"); });
+
+  /* ---------- Home hero slideshow ---------- */
+  var hs = $$(".hero-slide"), hc = $("[data-hero-count]"), hi = 0, ht;
+  function heroGo(n) {
+    if (!hs.length) return;
+    hs[hi].classList.remove("on"); hi = (n + hs.length) % hs.length; hs[hi].classList.add("on");
+    if (hc) hc.textContent = ("0" + (hi + 1)).slice(-2) + " / " + ("0" + hs.length).slice(-2);
+    var cap = $("[data-hero-cap]"); if (cap) cap.textContent = hs[hi].getAttribute("data-cap") || "";
+  }
+  function heroAuto() { clearInterval(ht); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) ht = setInterval(function () { heroGo(hi + 1); }, 6000); }
+  if (hs.length) {
+    heroGo(0); heroAuto();
+    var hp = $(".hero-prev"), hn = $(".hero-next");
+    if (hp) hp.addEventListener("click", function () { heroGo(hi - 1); heroAuto(); });
+    if (hn) hn.addEventListener("click", function () { heroGo(hi + 1); heroAuto(); });
+  }
 
   /* ---------- Stats strip ---------- */
   var stats = (C.stats || []).filter(function (s) { return s.value; });
-  if (stats.length) {
+  if (stats.length && $("[data-stats]")) {
     $("[data-stats]").innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>"; }).join("");
     $("#stats").hidden = false;
   }
@@ -77,47 +94,37 @@
   if (B.insured) trust.push("Fully insured");
   if (B.bonded) trust.push("Bonded");
   if (B.wsib) trust.push("WSIB covered");
-  if (trust.length) $("[data-trust]").innerHTML = trust.map(function (t) { return "<span>✓ " + t + "</span>"; }).join("");
+  if (trust.length && $("[data-trust]")) $("[data-trust]").innerHTML = trust.map(function (t) { return "<span>✓ " + t + "</span>"; }).join("");
 
   /* ---------- Testimonials ---------- */
   var tWrap = $("[data-testimonials]");
   var tList = (C.testimonials || []).slice();
   var tSample = false;
-  if (!tList.length && C.showSamples) {
+  if (!tList.length && C.showSamples && (C.sampleTestimonials || []).length) {
     tSample = true;
-    tList = [
-      { quote: "Placeholder: a short quote from a real property manager goes here, ideally mentioning reliability or the photo reports.", name: "Client name", role: "Property manager, 12 units", location: "Neighbourhood", rating: 5 },
-      { quote: "Placeholder: a host quote about reviews improving or never missing a same-day turnover.", name: "Client name", role: "Superhost, 4 listings", location: "Neighbourhood", rating: 5 },
-      { quote: "Placeholder: a mid-term or corporate operator quote about move-in ready units.", name: "Client name", role: "Corporate housing operator", location: "Neighbourhood", rating: 5 }
-    ];
+    tList = C.sampleTestimonials.slice();
   }
-  if (tList.length) {
+  if (!tWrap) {
+  } else if (tList.length) {
     tWrap.innerHTML = tList.map(function (t) {
       var stars = "★★★★★".slice(0, Math.max(0, Math.min(5, t.rating || 5)));
       return '<figure class="t-card reveal">' +
-        (tSample ? '<span class="sample-flag">Sample, replace before launch</span>' : "") +
+        
         '<div class="t-stars" aria-label="' + (t.rating || 5) + ' out of 5 stars">' + stars + "</div>" +
         '<blockquote class="t-quote">“' + esc(t.quote) + "”</blockquote>" +
         '<figcaption class="t-who"><span class="t-avatar">' + esc(initials(t.name)) + "</span><div><b>" + esc(t.name) + "</b><span>" + esc([t.role, t.location].filter(Boolean).join(" · ")) + "</span></div></figcaption></figure>";
     }).join("");
   } else {
-    tWrap.innerHTML = '<div class="t-empty reveal"><h3>Be one of our founding clients</h3><p>We\'re onboarding our first Toronto-area property managers now. Founding clients get priority scheduling and a direct line to our leadership team.</p><a href="#quote" class="btn btn-primary">Claim a founding spot</a></div>';
+    var revSec = $("#reviews"); if (revSec) revSec.hidden = true;
+    $$('a[href$="#reviews"]').forEach(function (l) { l.remove(); });
   }
-  if (B.googleReviewsUrl) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
+  if (B.googleReviewsUrl && $("[data-google-reviews]")) { var g = $("[data-google-reviews]"); g.hidden = false; $("a", g).href = B.googleReviewsUrl; }
 
   /* ---------- Before / after proof ---------- */
   var baWrap = $("[data-before-after]");
   var ba = (C.beforeAfter || []).slice();
   var baSample = false;
-  if (!ba.length && C.showSamples) {
-    baSample = true;
-    ba = [
-      { title: "1-bed condo turnover", location: "Neighbourhood", time: "time taken" },
-      { title: "Kitchen reset", location: "Neighbourhood", time: "time taken" },
-      { title: "Bathroom deep clean", location: "Neighbourhood", time: "time taken" }
-    ];
-  }
-  if (ba.length) {
+  if (ba.length && baWrap) {
     baWrap.innerHTML = ba.map(function (p) {
       var before = p.before ? '<img src="' + esc(p.before) + '" alt="Before: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-sample-before"><div class="ba-sample-text">Before photo</div></div>';
       var after = p.after ? '<img class="ba-after" src="' + esc(p.after) + '" alt="After: ' + esc(p.title) + '" loading="lazy">' : '<div class="ba-img ba-after ba-sample-after"><div class="ba-sample-text">After photo</div></div>';
@@ -135,30 +142,67 @@
       f._hint = function () { var v = 50, d = 1, n = 0; var t = setInterval(function () { v += d * 2; if (v > 68 || v < 32) { d = -d; n++; } set(v); if (n > 2 && Math.abs(v - 50) < 2) { clearInterval(t); set(50); } }, 16); };
     });
   } else {
-    $("#proof").style.display = "none";
-    $$('a[href="#proof"]').forEach(function (a) {
-      if (a.closest(".main-nav")) { a.remove(); } else { a.setAttribute("href", "#services"); a.textContent = "See our services"; }
-    });
+
   }
   var gal = $("[data-gallery]");
-  (C.gallery || []).forEach(function (g) {
+  if (gal) (C.gallery || []).forEach(function (g) {
     gal.insertAdjacentHTML("beforeend", '<figure><img src="' + esc(g.src) + '" alt="' + esc(g.caption || "Our work") + '" loading="lazy">' + (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>");
   });
 
+  /* ---------- Portfolio slideshow ---------- */
+  var PF = C.portfolio || [], pfTabs = $("[data-pf-tabs]"), pfTrack = $("[data-pf-track]"), pfDots = $("[data-pf-dots]");
+  if (pfTrack && PF.length) {
+    pfTabs.innerHTML = PF.map(function (c, i) { return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + esc(c.tab) + "</button>"; }).join("");
+    var slideHTML = function (sl) {
+      var media;
+      if (sl.before && sl.after) {
+        media = '<div class="ba-frame"><img src="' + esc(sl.before) + '" alt="Before: ' + esc(sl.room) + '" loading="lazy"><img class="ba-after" src="' + esc(sl.after) + '" alt="After: ' + esc(sl.room) + '" loading="lazy">' +
+          '<span class="ba-label l">Before</span><span class="ba-label r">After</span><span class="ba-handle"></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: ' + esc(sl.room) + '"></div>';
+      } else {
+        media = '<div class="pf-photo"><img src="' + esc(sl.img || sl.after || "") + '" alt="' + esc(sl.room) + '" loading="lazy"></div>';
+      }
+      return '<figure class="pf-slide">' + media + '<figcaption><b>' + (sl.group ? '<small>' + esc(sl.group) + '</small>' : "") + esc(sl.room) + "</b>" + (sl.note ? "<span>⏱ " + esc(sl.note) + "</span>" : "") + "</figcaption></figure>";
+    };
+    var pfShow = function (i) {
+      $$("button", pfTabs).forEach(function (b, j) { b.setAttribute("aria-selected", i === j); });
+      var slides = PF[i].slides || [];
+      pfTrack.innerHTML = slides.map(slideHTML).join("");
+      pfTrack.scrollLeft = 0;
+      pfDots.innerHTML = slides.map(function (_, j) { return '<button type="button" aria-label="Photo ' + (j + 1) + '"' + (j ? "" : ' class="on"') + "></button>"; }).join("");
+      $$(".ba-frame", pfTrack).forEach(function (f) { var r = $(".ba-range", f); r.addEventListener("input", function () { f.style.setProperty("--pos", r.value + "%"); }); });
+      $$("button", pfDots).forEach(function (d, j) { d.addEventListener("click", function () { pfGo(j); }); });
+    };
+    var pfIndex = function () { var w = pfTrack.firstElementChild ? pfTrack.firstElementChild.getBoundingClientRect().width + 20 : 1; return Math.round(pfTrack.scrollLeft / w); };
+    var pfGo = function (j) { var s = pfTrack.children[Math.max(0, Math.min(j, pfTrack.children.length - 1))]; if (s) pfTrack.scrollTo({ left: s.offsetLeft - pfTrack.offsetLeft, behavior: "smooth" }); };
+    pfTrack.addEventListener("scroll", function () { var k = pfIndex(); $$("button", pfDots).forEach(function (d, j) { d.classList.toggle("on", j === k); }); }, { passive: true });
+    $(".pf-nav.prev").addEventListener("click", function () { pfGo(pfIndex() - 1); });
+    $(".pf-nav.next").addEventListener("click", function () { pfGo(pfIndex() + 1); });
+    pfTrack.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); pfGo(pfIndex() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); pfGo(pfIndex() - 1); } });
+    $$("button", pfTabs).forEach(function (b) { b.addEventListener("click", function () { pfShow(+b.getAttribute("data-i")); }); });
+    pfShow(0);
+  }
+
   /* ---------- Team ---------- */
   var team = $("[data-team]");
-  (C.team || []).forEach(function (m) {
+  if (team) (C.team || []).forEach(function (m) {
     var face = m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">' : esc(initials(m.name));
     team.insertAdjacentHTML("beforeend", '<div class="member"><div class="face">' + face + "</div><b>" + esc(m.name) + "</b><span>" + esc(m.role) + "</span>" +
       (m.bio ? "<p>" + esc(m.bio) + "</p>" : "") + (m.linkedin ? '<p><a href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></p>' : "") + "</div>");
   });
 
-  /* ---------- Service areas ---------- */
+  /* ---------- Service areas (numbered by priority) ---------- */
   var A = C.serviceAreas || {};
-  var pills = function (arr) { return (arr || []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join(""); };
-  $("[data-area-core]").innerHTML = pills(A.core);
-  $("[data-area-extended]").innerHTML = pills(A.extended);
-  $("[data-area-note]").textContent = A.note || "";
+  var areaWrap = $("[data-areas]");
+  if (areaWrap) {
+    areaWrap.innerHTML = (A.regions || []).map(function (r, i) {
+      return '<article class="area-card reveal' + (i ? " delay-" + Math.min(i, 3) : "") + (i === 0 ? " primary" : "") + '">' +
+        '<div class="area-img">' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy">' : "") +
+        '<span class="area-rank">' + (i + 1) + "</span>" + (r.tag ? '<span class="area-tag">' + esc(r.tag) + "</span>" : "") + "</div>" +
+        '<div class="area-body"><h3>' + esc(r.title) + "</h3>" + (r.blurb ? "<p>" + esc(r.blurb) + "</p>" : "") +
+        '<ul class="pill-list">' + (r.places || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div></article>";
+    }).join("");
+  }
+  var areaNote = $("[data-area-note]"); if (areaNote) areaNote.textContent = A.note || "";
 
   /* ---------- Service tabs ---------- */
   var tabs = $$(".svc-tabs [role=tab]");
@@ -171,6 +215,8 @@
       p.hidden = !on;
     });
   }
+  var hashTab = tabs.filter(function (t) { return "#" + t.getAttribute("aria-controls") === location.hash; })[0];
+  if (hashTab) { selectTab(hashTab); setTimeout(function () { var st = $(".svc-tabs"); if (st) st.scrollIntoView(); }, 50); }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { selectTab(t); });
     t.addEventListener("keydown", function (e) {
@@ -183,17 +229,15 @@
 
   /* ---------- Pre-fill the quote form from "Get a quote" buttons ---------- */
   function prefill(sel, val) { var s = document.getElementById(sel); if (s && val) $$("option", s).forEach(function (o) { if (o.textContent === val) s.value = val; }); }
-  $$("[data-service],[data-role]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      prefill("serviceSelect", a.getAttribute("data-service"));
-      prefill("roleSelect", a.getAttribute("data-role"));
-      var f = $(".quote-form"); f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash");
-    });
-  });
+  /* Links like contact.html?service=...&role=... pre-select the form */
+  try {
+    var qp = new URLSearchParams(location.search);
+    prefill("serviceSelect", qp.get("service")); prefill("roleSelect", qp.get("role"));
+  } catch (e) {}
 
   /* ---------- Form: optional external endpoint (non-Netlify hosts) ---------- */
   var form = $(".quote-form");
-  if (C.formEndpoint) {
+  if (form && C.formEndpoint) {
     form.removeAttribute("data-netlify");
     form.action = C.formEndpoint;
   }
@@ -217,7 +261,7 @@
         if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    links.forEach(function (l) { var s = document.querySelector(l.getAttribute("href")); if (s) so.observe(s); });
+    links.forEach(function (l) { var h = l.getAttribute("href") || ""; if (h.charAt(0) === "#") { var s = document.querySelector(h); if (s) so.observe(s); } });
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
   }

@@ -9,7 +9,7 @@
 
 window.ARROW = {
   business: {
-    name: "Arrow Janitorial Services",
+    name: "Arrow Janitor Service",
     shortName: "Arrow",
     domain: "arrowjanitorservice.com",
     phone: "+1 437 986 3948",
@@ -45,12 +45,44 @@ window.ARROW = {
   */
   testimonials: [],
 
-  /* Before/after proof of work. Put photos in assets/img/ and list them here.
-     Example:
-     { before: "assets/img/kingwest-before.jpg", after: "assets/img/kingwest-after.jpg",
-       title: "1-bed condo turnover", location: "King West", time: "2 hr 40 min" }
-  */
+  /* Before/after proof of work (old single list, kept for compatibility; use `portfolio` below). */
   beforeAfter: [],
+
+  /* PORTFOLIO slideshow, one tab per service.
+     Each slide: { room, img } shows one photo.
+     Add before + after (same angle) and the slide becomes a drag-to-compare slider:
+     { room: "Kitchen", before: "assets/img/work/kitchen-before.jpg", after: "assets/img/work/kitchen-after.jpg", note: "2 hr 10 min" }
+     The current photos are stock images until the team's own job photos arrive. */
+  portfolio: [
+    { tab: "Residential", slides: [
+      { group: "Houses & family homes", room: "Living room", img: "assets/img/stock/home-family-living.jpg" },
+      { group: "Condos & apartments", room: "Living room", img: "assets/img/stock/pf-living.jpg" },
+      { group: "Houses & family homes", room: "Kitchen", img: "assets/img/stock/svc-residential.jpg" },
+      { group: "Condos & apartments", room: "Bathroom", img: "assets/img/stock/pf-bath.jpg" },
+      { group: "Rental units", room: "Bedroom", img: "assets/img/stock/svc-midterm.jpg" }
+    ]},
+    { tab: "Commercial", slides: [
+      { group: "Gyms & fitness studios", room: "Cardio floor", img: "assets/img/stock/pf-gym.jpg" },
+      { group: "Gyms & fitness studios", room: "Weight room", img: "assets/img/stock/pf-weights.jpg" },
+      { group: "Offices", room: "Open-plan office", img: "assets/img/stock/svc-commercial.jpg" },
+      { group: "Offices", room: "Washrooms", img: "assets/img/stock/pf-washroom.jpg" }
+    ]},
+    { tab: "Tourism & short-term", slides: [
+      { group: "Cottage turnovers", room: "Guest bedroom", img: "assets/img/stock/svc-turnover.jpg" },
+      { group: "Cottage turnovers", room: "Ensuite", img: "assets/img/stock/pf-ensuite.jpg" },
+      { group: "Airbnb & short-term rentals", room: "Open-plan living", img: "assets/img/stock/hero-cleaning.jpg" }
+    ]},
+    { tab: "Move-in, move-out & deep", slides: [
+      { group: "Deep cleans", room: "Windows & frames", img: "assets/img/stock/svc-deep.jpg" },
+      { group: "Deep cleans", room: "Hard floors", img: "assets/img/stock/pf-floors.jpg" },
+      { group: "Move-out cleans", room: "Kitchen reset", img: "assets/img/stock/svc-residential.jpg" }
+    ]},
+    { tab: "Long-term contracts", slides: [
+      { group: "Condo common areas", room: "Lobby & hallways", img: "assets/img/stock/pf-lobby.jpg" },
+      { group: "Recurring janitorial", room: "Washrooms", img: "assets/img/stock/pf-washroom.jpg" },
+      { group: "Condo amenities", room: "Building gym", img: "assets/img/stock/pf-gym.jpg" }
+    ]}
+  ],
 
   /* Extra photo gallery (single photos of finished work). */
   gallery: [],
@@ -63,18 +95,39 @@ window.ARROW = {
     { name: "Kirandeep Manimaran", role: "Executive Director", bio: "", photo: "", linkedin: "" } // TODO bio + photo
   ],
 
-  /* Where we work. Order = priority. */
+  /* Where we work. Order = priority (shown as numbered cards, first = home base). */
   serviceAreas: {
-    core: ["Toronto (Downtown, Midtown, East & West End)", "North York", "Etobicoke", "Scarborough", "Mississauga", "Vaughan", "Markham", "Richmond Hill", "Brampton", "Oakville"],
-    extended: ["Niagara-on-the-Lake & Niagara Falls", "Prince Edward County", "Blue Mountains & Collingwood", "Muskoka", "Wasaga Beach", "Kawarthas"],
-    note: "Outside these areas? Ask us. We take on recurring contracts across Ontario."
+    regions: [
+      { title: "Barrie & Simcoe County", tag: "Home base", image: "assets/img/stock/area-barrie.jpg",
+        blurb: "Our home turf. Fastest response times and same-day availability.",
+        places: ["Barrie", "Innisfil & Friday Harbour", "Orillia", "Oro-Medonte", "Springwater", "Bradford", "Angus & Essa"] },
+      { title: "Cottage country near Barrie", tag: "Cottages & rentals", image: "assets/img/stock/area-cottage.jpg",
+        blurb: "Cottage and short-term rental turnovers, including weekend changeovers.",
+        places: ["Wasaga Beach", "Collingwood & Blue Mountain", "Muskoka", "Midland & Georgian Bay", "Lake Simcoe shoreline"] },
+      { title: "Downtown Toronto", tag: "Condos & offices", image: "assets/img/stock/area-downtown.jpg",
+        blurb: "Condo, rental and commercial cleaning in the downtown core.",
+        places: ["King West & Entertainment District", "Financial District", "CityPlace & Fort York", "Liberty Village", "St. Lawrence & Distillery", "Yorkville"] },
+      { title: "Greater Toronto Area", tag: "Recurring contracts", image: "assets/img/stock/area-gta.jpg",
+        blurb: "Scheduled and recurring work across the surrounding cities.",
+        places: ["North York", "Vaughan", "Markham & Richmond Hill", "Newmarket & Aurora", "Mississauga", "Etobicoke", "Scarborough", "Brampton"] }
+    ],
+    note: "Barrie is home. From here we cover cottage country to the north and Toronto to the south. Outside these areas? Ask us."
   },
 
   /* Where the quote form sends to. On Netlify this works automatically.
      If you move hosts, set formEndpoint to a Formspree / Web3Forms URL. */
   formEndpoint: "",
 
-  /* Pre-launch switch: shows clearly-labelled sample cards in the testimonial
-     and proof sections so you can see the design. MUST be false before launch. */
+  /* PREVIEW-ONLY sample testimonials (made-up names, not real clients).
+     They only show while showSamples is true.
+     Replace them with real reviews (add to `testimonials` above) before launch. */
+  sampleTestimonials: [
+    { quote: "We switched to Arrow for our Wasaga rentals before the summer rush. Every changeover was done before check-in, and the photo reports mean I don't have to drive up to check.", name: "Megan T.", role: "Cottage rental owner, 3 properties", location: "Wasaga Beach", rating: 5 },
+    { quote: "Reliable is the word. They show up when they say they will, the units look great, and when something was off they told us the same day instead of us hearing it from a tenant.", name: "Daniel R.", role: "Property manager, 40 units", location: "Barrie", rating: 5 },
+    { quote: "We manage a handful of furnished condos downtown and needed one team we could count on. Communication is quick and our guest reviews on cleanliness have gone up.", name: "Priya S.", role: "Short-term rental co-host", location: "King West, Toronto", rating: 5 }
+  ],
+
+  /* Pre-launch switch: shows the sample testimonials above so you can see the
+     design. MUST be false before launch. */
   showSamples: false
 };
