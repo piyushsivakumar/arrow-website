@@ -53,6 +53,8 @@ p{margin:0 0 1em}
 .main-nav a:hover::after,.main-nav a.active::after{right:0}
 .header-cta{display:flex;align-items:center;gap:14px}
 .header-phone{font-weight:700;color:var(--navy);text-decoration:none}
+.main-nav a,.header-cta .btn,.site-header .btn{white-space:nowrap}
+@media (max-width:1200px){.site-header .header-phone{display:none}.main-nav{gap:18px}}
 .nav-toggle{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;padding:8px}
 .nav-toggle span{display:block;height:2px;background:var(--navy);margin:5px 0;transition:.3s}
 @media (max-width:960px){

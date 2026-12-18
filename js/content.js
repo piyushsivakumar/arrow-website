@@ -129,5 +129,5 @@ window.ARROW = {
 
   /* Pre-launch switch: shows the sample testimonials above so you can see the
      design. MUST be false before launch. */
-  showSamples: true
+  showSamples: false
 };
