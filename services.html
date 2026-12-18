@@ -50,101 +50,67 @@
 <main id="main">
 <section class="page-hero">
   <img src="assets/img/stock/home-family-living.jpg" alt="" aria-hidden="true">
-  <div class="container"><p class="eyebrow light">Services</p><h1>Everything your property needs, from one team</h1><p class="lead">Homes, commercial spaces and gyms, cottages and rentals, and deep cleans.</p></div>
+  <div class="container"><p class="eyebrow light">Services</p><h1>Everything your property needs, from one team</h1><p class="lead">Five clear categories. Pick yours below.</p></div>
 </section>
-<!-- ============ SERVICES ============ -->
-<section class="section services" id="services">
-  <div class="container">
-
-    <div class="svc-tabs" role="tablist" aria-label="Services">
-      <button role="tab" aria-selected="true" aria-controls="svc-res" id="tab-res">Homes &amp; condos</button>
-      <button role="tab" aria-selected="false" aria-controls="svc-com" id="tab-com">Commercial &amp; gyms</button>
-      <button role="tab" aria-selected="false" aria-controls="svc-str" id="tab-str">Short-term &amp; Airbnb</button>
-      <button role="tab" aria-selected="false" aria-controls="svc-mtr" id="tab-mtr">Mid-term rentals</button>
-      <button role="tab" aria-selected="false" aria-controls="svc-deep" id="tab-deep">Deep &amp; move-out cleans</button>
+<!-- ============ SERVICES (5 categories) ============ -->
+<nav class="cat-nav" aria-label="Service categories"><div class="container"><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#tourism">Tourism &amp; short-term rentals</a><a href="#move">Move-in, move-out &amp; deep cleans</a><a href="#contracts">Long-term cleaning contracts</a></div></nav>
+<section class="cat" id="residential">
+  <div class="container cat-grid">
+    <div class="cat-img reveal"><img src="assets/img/stock/home-family-living.jpg" alt="" loading="lazy"><span class="cat-num">01</span></div>
+    <div class="cat-body reveal delay-1">
+      <p class="eyebrow">Homes, condos &amp; rentals</p>
+      <h2>Residential</h2>
+      <p class="sub">Recurring and one-time cleaning for family homes, condos and rental units, to one consistent standard.</p>
+      <ul class="subcats"><li><b>Houses &amp; family homes</b><span>Kitchens, bathrooms, bedrooms, floors and living areas, weekly, bi-weekly or one-time.</span></li><li><b>Condos &amp; apartments</b><span>We work with concierge rules, elevator bookings and fob pickups.</span></li><li><b>Rental units</b><span>Cleans between tenants and scheduled cleans for landlords and property managers.</span></li><li><b>Add-ons</b><span>Inside fridge and oven, interior windows, laundry and linen change.</span></li></ul>
+      <a class="btn btn-primary" href="contact.html?service=Residential+cleaning">Get a residential quote</a>
     </div>
-
-    <div class="svc-panels">
-      <article class="svc-panel active" role="tabpanel" id="svc-res" aria-labelledby="tab-res">
-        <div class="svc-text">
-          <span class="tag">Most requested</span>
-          <h3>Homes, condos &amp; rentals</h3>
-          <p>Regular cleaning for family homes, condos, apartment buildings and rental units. We know concierge rules, elevator bookings and fob pickups.</p>
-          <ul class="checks">
-            <li>Weekly, bi-weekly or one-time cleans</li>
-            <li>Kitchens, bathrooms, floors, dusting and glass</li>
-            <li>Common areas and vacant-unit cleans between tenants</li>
-            <li>Key and fob handling with building management</li>
-            <li>One contact and one invoice across your properties</li>
-          </ul>
-          <a href="contact.html?service=Residential+%2F+condo+cleaning" class="btn btn-primary">Get a residential quote</a>
-        </div>
-        <div class="svc-art art-condo"><img src="assets/img/stock/svc-residential.jpg" alt="Spotless modern kitchen" loading="lazy"><div class="art-badge">Consistent standards</div></div>
-      </article>
-
-      <article class="svc-panel" role="tabpanel" id="svc-com" aria-labelledby="tab-com" hidden>
-        <div class="svc-text">
-          <h3>Commercial, gym &amp; industrial cleaning</h3>
-          <p>Janitorial contracts for offices, gyms and fitness studios, retail, lobbies, building common areas, light-industrial spaces and post-construction clean-up.</p>
-          <ul class="checks">
-            <li>Offices, retail and building common areas</li>
-            <li>Gyms and studios: equipment wipe-downs, mats, change rooms and showers</li>
-            <li>Light-industrial and warehouse spaces</li>
-            <li>Post-construction and post-renovation clean-up</li>
-            <li>After-hours scheduling to suit your operation</li>
-          </ul>
-          <a href="contact.html?service=Commercial+%2F+industrial" class="btn btn-primary">Get a commercial quote</a>
-        </div>
-        <div class="svc-art art-com"><img src="assets/img/stock/svc-commercial.jpg" alt="Cleaner vacuuming an office" loading="lazy"><div class="art-badge">After-hours available</div></div>
-      </article>
-
-      <article class="svc-panel" role="tabpanel" id="svc-str" aria-labelledby="tab-str" hidden>
-        <div class="svc-text">
-          <h3>Short-term &amp; Airbnb turnovers</h3>
-          <p>A full reset between every guest, timed to your check-out and check-in. Ideal for cottages around Barrie, Muskoka and Georgian Bay, Airbnb units and resorts.</p>
-          <ul class="checks">
-            <li>Full clean of every room, kitchen and bathroom</li>
-            <li>Fresh linen and towels, beds made hotel-style</li>
-            <li>Laundry handled (on-site or off-site)</li>
-            <li>Restock of toiletries, coffee, paper and essentials</li>
-            <li>Damage and missing-item check, reported same day</li>
-            <li>Time-stamped photo report sent to you</li>
-          </ul>
-          <a href="contact.html?service=Short-term+%2F+Airbnb+turnovers" class="btn btn-primary">Get a turnover quote</a>
-        </div>
-        <div class="svc-art art-str"><img src="assets/img/stock/svc-turnover.jpg" alt="Freshly made guest bed with folded towels" loading="lazy"><div class="art-badge">Same-day turnovers</div></div>
-      </article>
-
-      <article class="svc-panel" role="tabpanel" id="svc-mtr" aria-labelledby="tab-mtr" hidden>
-        <div class="svc-text">
-          <h3>Mid-term &amp; corporate furnished rentals</h3>
-          <p>For 30+ day stays, insurance placements, travel nurses and corporate housing. Move-in ready on day one, kept that way through the stay.</p>
-          <ul class="checks">
-            <li>Move-in preparation and inventory check</li>
-            <li>Scheduled mid-stay cleans (weekly or bi-weekly)</li>
-            <li>Linen swaps and restocking</li>
-            <li>Move-out deep clean and condition report</li>
-            <li>One invoice across all your units</li>
-          </ul>
-          <a href="contact.html?service=Mid-term+%2F+corporate" class="btn btn-primary">Get a mid-term quote</a>
-        </div>
-        <div class="svc-art art-mtr"><img src="assets/img/stock/svc-midterm.jpg" alt="Bright furnished bedroom, move-in ready" loading="lazy"><div class="art-badge">Ready on day one</div></div>
-      </article>
-
-      <article class="svc-panel" role="tabpanel" id="svc-deep" aria-labelledby="tab-deep" hidden>
-        <div class="svc-text">
-          <h3>Deep cleans, move-in &amp; move-out</h3>
-          <p>A top-to-bottom reset before you list a unit, between tenants, or a few times a year to keep a property looking its best.</p>
-          <ul class="checks">
-            <li>Inside appliances, cabinets and closets</li>
-            <li>Baseboards, vents, light fixtures and doors</li>
-            <li>Grout, tile and hard-water scale</li>
-            <li>Listing-photo prep on request</li>
-          </ul>
-          <a href="contact.html?service=Deep+%2F+move-out+clean" class="btn btn-primary">Get a deep-clean quote</a>
-        </div>
-        <div class="svc-art art-deep"><img src="assets/img/stock/svc-deep.jpg" alt="Cleaner wiping down a window frame" loading="lazy"><div class="art-badge">Top-to-bottom</div></div>
-      </article>
+  </div>
+</section>
+<section class="cat alt" id="commercial">
+  <div class="container cat-grid">
+    <div class="cat-img reveal"><img src="assets/img/stock/hero-gym.jpg" alt="" loading="lazy"><span class="cat-num">02</span></div>
+    <div class="cat-body reveal delay-1">
+      <p class="eyebrow">Offices, gyms &amp; retail</p>
+      <h2>Commercial</h2>
+      <p class="sub">Janitorial cleaning for businesses, scheduled around your hours, including after-hours visits.</p>
+      <ul class="subcats"><li><b>Offices</b><span>Desks, kitchens, meeting rooms, washrooms and floors.</span></li><li><b>Gyms &amp; fitness studios</b><span>Equipment wipe-downs, mats, mirrors, change rooms and showers.</span></li><li><b>Retail &amp; storefronts</b><span>Sales floors, fitting rooms, glass and entrances.</span></li><li><b>Light industrial &amp; warehouses</b><span>Break rooms, washrooms, offices and floor care.</span></li></ul>
+      <a class="btn btn-primary" href="contact.html?service=Commercial+cleaning">Get a commercial quote</a>
+    </div>
+  </div>
+</section>
+<section class="cat" id="tourism">
+  <div class="container cat-grid">
+    <div class="cat-img reveal"><img src="assets/img/stock/area-cottage.jpg" alt="" loading="lazy"><span class="cat-num">03</span></div>
+    <div class="cat-body reveal delay-1">
+      <p class="eyebrow">Cottages, Airbnb &amp; resorts</p>
+      <h2>Tourism &amp; short-term rentals</h2>
+      <p class="sub">Fast, reliable turnovers between guests, timed to your check-out and check-in.</p>
+      <ul class="subcats"><li><b>Cottage turnovers</b><span>Around Barrie, Muskoka, Wasaga Beach, Collingwood and Georgian Bay.</span></li><li><b>Airbnb &amp; short-term rentals</b><span>Full reset, hotel-style beds, restocking and a photo report.</span></li><li><b>Resorts, lodges &amp; B&amp;Bs</b><span>Room turnovers and common areas during busy seasons.</span></li><li><b>Mid-term &amp; corporate stays</b><span>Move-in ready units and scheduled cleans during 30+ day stays.</span></li></ul>
+      <a class="btn btn-primary" href="contact.html?service=Tourism+%2F+short-term+rental">Get a turnover quote</a>
+    </div>
+  </div>
+</section>
+<section class="cat alt" id="move">
+  <div class="container cat-grid">
+    <div class="cat-img reveal"><img src="assets/img/stock/svc-deep.jpg" alt="" loading="lazy"><span class="cat-num">04</span></div>
+    <div class="cat-body reveal delay-1">
+      <p class="eyebrow">Top-to-bottom resets</p>
+      <h2>Move-in, move-out &amp; deep cleans</h2>
+      <p class="sub">A full reset before someone moves in, after they move out, or a few times a year.</p>
+      <ul class="subcats"><li><b>Move-out cleans</b><span>Leave a unit ready for inspection, the next tenant or the buyer.</span></li><li><b>Move-in cleans</b><span>A fresh, sanitised start before furniture arrives.</span></li><li><b>Deep cleans</b><span>Inside appliances and cabinets, baseboards, vents, grout and fixtures.</span></li><li><b>Post-renovation &amp; construction</b><span>Dust, debris and residue removed after trades finish.</span></li></ul>
+      <a class="btn btn-primary" href="contact.html?service=Move-in+%2F+move-out+or+deep+clean">Get a move or deep-clean quote</a>
+    </div>
+  </div>
+</section>
+<section class="cat" id="contracts">
+  <div class="container cat-grid">
+    <div class="cat-img reveal"><img src="assets/img/stock/pf-lobby.jpg" alt="" loading="lazy"><span class="cat-num">05</span></div>
+    <div class="cat-body reveal delay-1">
+      <p class="eyebrow">Recurring, multi-site</p>
+      <h2>Long-term cleaning contracts</h2>
+      <p class="sub">Ongoing cleaning on a fixed schedule, with one contact and one invoice for all your sites.</p>
+      <ul class="subcats"><li><b>Property management portfolios</b><span>Vacant units, turnovers and common areas across many buildings.</span></li><li><b>Condo common areas &amp; amenities</b><span>Lobbies, hallways, gyms, party rooms and garbage rooms.</span></li><li><b>Recurring commercial janitorial</b><span>Daily, weekly or after-hours visits on a set schedule.</span></li><li><b>Multi-site accounts</b><span>One standard and one point of contact across every location.</span></li></ul>
+      <a class="btn btn-primary" href="contact.html?service=Long-term+cleaning+contract">Get a contract quote</a>
     </div>
   </div>
 </section>
@@ -219,7 +185,7 @@
     </div>
     <div>
       <h4>Services</h4>
-      <a href="services.html">Residential &amp; condo</a><a href="services.html">Commercial &amp; industrial</a><a href="services.html">Short-term &amp; Airbnb</a><a href="services.html">Mid-term rentals</a>
+      <a href="services.html#residential">Residential</a><a href="services.html#commercial">Commercial</a><a href="services.html#tourism">Tourism &amp; short-term rentals</a><a href="services.html#move">Move-in, move-out &amp; deep cleans</a><a href="services.html#contracts">Long-term cleaning contracts</a>
     </div>
     <div>
       <h4>Company</h4>

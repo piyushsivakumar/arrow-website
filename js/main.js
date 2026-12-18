@@ -161,7 +161,7 @@
       } else {
         media = '<div class="pf-photo"><img src="' + esc(sl.img || sl.after || "") + '" alt="' + esc(sl.room) + '" loading="lazy"></div>';
       }
-      return '<figure class="pf-slide">' + media + '<figcaption><b>' + esc(sl.room) + "</b>" + (sl.note ? "<span>⏱ " + esc(sl.note) + "</span>" : "") + "</figcaption></figure>";
+      return '<figure class="pf-slide">' + media + '<figcaption><b>' + (sl.group ? '<small>' + esc(sl.group) + '</small>' : "") + esc(sl.room) + "</b>" + (sl.note ? "<span>⏱ " + esc(sl.note) + "</span>" : "") + "</figcaption></figure>";
     };
     var pfShow = function (i) {
       $$("button", pfTabs).forEach(function (b, j) { b.setAttribute("aria-selected", i === j); });

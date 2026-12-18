@@ -424,3 +424,36 @@ details p{padding-bottom:18px;margin:0}
 .cta-band .btn-primary{background:#fff;color:var(--navy);box-shadow:none}
 
 @media (max-width:560px){.footer-grid>div:first-child{grid-column:1/-1}.tile b{font-size:1rem}.tile span{font-size:.8rem;left:12px;right:12px;bottom:12px}}
+
+/* Service categories */
+.cat-nav{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.cat-nav .container{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.cat-nav .container::-webkit-scrollbar{display:none}
+.cat-nav a{flex:none;font-weight:700;font-size:.9rem;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:.55em 1.1em;transition:all .2s}
+.cat-nav a:hover{border-color:var(--teal);color:var(--teal-2)}
+.cat{padding:clamp(48px,7vw,88px) 0;scroll-margin-top:130px}
+.cat.alt{background:var(--sky)}
+.cat-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cat.alt .cat-img{order:2}
+.cat-img{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-sm)}
+.cat-img img{width:100%;height:100%;object-fit:cover}
+.cat-num{position:absolute;left:16px;top:16px;background:#fff;color:var(--navy);font-weight:800;border-radius:999px;padding:.3em .8em;font-size:.9rem}
+.cat-body h2{margin-bottom:.3em}
+.subcats{list-style:none;padding:0;margin:22px 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subcats li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.subcats b{display:block;color:var(--ink);margin-bottom:2px}
+.subcats span{font-size:.9rem;color:var(--muted);line-height:1.45;display:block}
+@media (max-width:860px){.cat-grid{grid-template-columns:1fr}.cat.alt .cat-img{order:0}.subcats{grid-template-columns:1fr}.cat-nav{top:72px}}
+.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pf-slide figcaption small{display:block;font-size:.75rem;font-weight:700;color:var(--teal-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+
+/* About page */
+.about-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,56px);align-items:center}
+.about .about-photo{aspect-ratio:4/3}
+.about .values{margin:36px 0 0}
+.team-title{margin:56px 0 20px}
+.about .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.about-top{grid-template-columns:1fr}.about .team{grid-template-columns:1fr}}
+.about .team .member{grid-column:auto}

@@ -54,28 +54,33 @@ window.ARROW = {
      { room: "Kitchen", before: "assets/img/work/kitchen-before.jpg", after: "assets/img/work/kitchen-after.jpg", note: "2 hr 10 min" }
      The current photos are stock images until the team's own job photos arrive. */
   portfolio: [
-    { tab: "Condos & homes", slides: [
-      { room: "Living room", img: "assets/img/stock/pf-living.jpg" },
-      { room: "Kitchen", img: "assets/img/stock/svc-residential.jpg" },
-      { room: "Bathroom", img: "assets/img/stock/pf-bath.jpg" },
-      { room: "Bedroom", img: "assets/img/stock/svc-midterm.jpg" }
+    { tab: "Residential", slides: [
+      { group: "Houses & family homes", room: "Living room", img: "assets/img/stock/home-family-living.jpg" },
+      { group: "Condos & apartments", room: "Living room", img: "assets/img/stock/pf-living.jpg" },
+      { group: "Houses & family homes", room: "Kitchen", img: "assets/img/stock/svc-residential.jpg" },
+      { group: "Condos & apartments", room: "Bathroom", img: "assets/img/stock/pf-bath.jpg" },
+      { group: "Rental units", room: "Bedroom", img: "assets/img/stock/svc-midterm.jpg" }
     ]},
-    { tab: "Commercial & gyms", slides: [
-      { room: "Gym floor & cardio area", img: "assets/img/stock/pf-gym.jpg" },
-      { room: "Weight room", img: "assets/img/stock/pf-weights.jpg" },
-      { room: "Office", img: "assets/img/stock/svc-commercial.jpg" },
-      { room: "Lobby & hallways", img: "assets/img/stock/pf-lobby.jpg" },
-      { room: "Washrooms", img: "assets/img/stock/pf-washroom.jpg" }
+    { tab: "Commercial", slides: [
+      { group: "Gyms & fitness studios", room: "Cardio floor", img: "assets/img/stock/pf-gym.jpg" },
+      { group: "Gyms & fitness studios", room: "Weight room", img: "assets/img/stock/pf-weights.jpg" },
+      { group: "Offices", room: "Open-plan office", img: "assets/img/stock/svc-commercial.jpg" },
+      { group: "Offices", room: "Washrooms", img: "assets/img/stock/pf-washroom.jpg" }
     ]},
-    { tab: "Cottages & short-term", slides: [
-      { room: "Guest bedroom, hotel-style", img: "assets/img/stock/svc-turnover.jpg" },
-      { room: "Ensuite bathroom", img: "assets/img/stock/pf-ensuite.jpg" },
-      { room: "Open-plan living", img: "assets/img/stock/hero-cleaning.jpg" }
+    { tab: "Tourism & short-term", slides: [
+      { group: "Cottage turnovers", room: "Guest bedroom", img: "assets/img/stock/svc-turnover.jpg" },
+      { group: "Cottage turnovers", room: "Ensuite", img: "assets/img/stock/pf-ensuite.jpg" },
+      { group: "Airbnb & short-term rentals", room: "Open-plan living", img: "assets/img/stock/hero-cleaning.jpg" }
     ]},
-    { tab: "Deep & move-out", slides: [
-      { room: "Windows & frames", img: "assets/img/stock/svc-deep.jpg" },
-      { room: "Hard floors", img: "assets/img/stock/pf-floors.jpg" },
-      { room: "Kitchen deep clean", img: "assets/img/stock/svc-residential.jpg" }
+    { tab: "Move-in, move-out & deep", slides: [
+      { group: "Deep cleans", room: "Windows & frames", img: "assets/img/stock/svc-deep.jpg" },
+      { group: "Deep cleans", room: "Hard floors", img: "assets/img/stock/pf-floors.jpg" },
+      { group: "Move-out cleans", room: "Kitchen reset", img: "assets/img/stock/svc-residential.jpg" }
+    ]},
+    { tab: "Long-term contracts", slides: [
+      { group: "Condo common areas", room: "Lobby & hallways", img: "assets/img/stock/pf-lobby.jpg" },
+      { group: "Recurring janitorial", room: "Washrooms", img: "assets/img/stock/pf-washroom.jpg" },
+      { group: "Condo amenities", room: "Building gym", img: "assets/img/stock/pf-gym.jpg" }
     ]}
   ],
 
